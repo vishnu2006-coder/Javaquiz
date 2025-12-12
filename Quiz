@@ -1,0 +1,118 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// Question class
+class Question {
+    private String questionText;
+    private String[] options; // A, B, C, D
+    private char correctAnswer; // 'A', 'B', 'C', 'D'
+
+    public Question(String questionText, String[] options, char correctAnswer) {
+        this.questionText = questionText;
+        this.options = options;
+        this.correctAnswer = Character.toUpperCase(correctAnswer);
+    }
+
+    public String getQuestionText() {
+        return questionText;
+    }
+
+    public String[] getOptions() {
+        return options;
+    }
+
+    public char getCorrectAnswer() {
+        return correctAnswer;
+    }
+}
+
+public class QuizGame {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        List<Question> questions = createQuestions();
+        char playAgain;
+
+        do {
+            int score = 0;
+            System.out.println("=== Welcome to the MCQ Quiz Game ===");
+
+            // Ask each question
+            for (int i = 0; i < questions.size(); i++) {
+                Question q = questions.get(i);
+                System.out.println("\nQ" + (i + 1) + ": " + q.getQuestionText());
+                String[] opts = q.getOptions();
+                System.out.println("A) " + opts[0]);
+                System.out.println("B) " + opts[1]);
+                System.out.println("C) " + opts[2]);
+                System.out.println("D) " + opts[3]);
+                System.out.print("Enter your answer (A/B/C/D): ");
+
+                String input = sc.nextLine().trim().toUpperCase();
+
+                while (input.length() == 0 || "ABCD".indexOf(input.charAt(0)) == -1) {
+                    System.out.print("Invalid input. Please enter A, B, C or D: ");
+                    input = sc.nextLine().trim().toUpperCase();
+                }
+
+                char userAnswer = input.charAt(0);
+
+                if (userAnswer == q.getCorrectAnswer()) {
+                    System.out.println("Correct!");
+                    score++;
+                } else {
+                    System.out.println("Wrong! Correct answer is: " + q.getCorrectAnswer());
+                }
+            }
+
+            // Show final score
+            System.out.println("\n--- Final Score: " + score + "/" + questions.size() + " ---");
+
+            // Ask to play again
+            System.out.print("Do you want to play again? (Y/N): ");
+            String again = sc.nextLine().trim().toUpperCase();
+            playAgain = (again.length() > 0) ? again.charAt(0) : 'N';
+
+        } while (playAgain == 'Y');
+
+        System.out.println("Thank you for playing!");
+        sc.close();
+    }
+
+    // Create 5 questions
+    private static List<Question> createQuestions() {
+        List<Question> list = new ArrayList<>();
+
+        list.add(new Question(
+                "What is the capital of France?",
+                new String[]{"Berlin", "London", "Paris", "Rome"},
+                'C'
+        ));
+
+        list.add(new Question(
+                "Which language is used for Android app development?",
+                new String[]{"Java", "HTML", "CSS", "SQL"},
+                'A'
+        ));
+
+        list.add(new Question(
+                "Which planet is known as the Red Planet?",
+                new String[]{"Earth", "Mars", "Jupiter", "Venus"},
+                'B'
+        ));
+
+        list.add(new Question(
+                "What is 5 * 6?",
+                new String[]{"11", "25", "30", "35"},
+                'C'
+        ));
+
+        list.add(new Question(
+                "Who wrote 'Romeo and Juliet'?",
+                new String[]{"Charles Dickens", "William Shakespeare", "Mark Twain", "Leo Tolstoy"},
+                'B'
+        ));
+
+        return list;
+    }
+}
